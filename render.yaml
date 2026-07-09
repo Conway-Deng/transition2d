@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: transition2d
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false          # set the value in the Render dashboard
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
