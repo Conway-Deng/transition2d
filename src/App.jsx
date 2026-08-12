@@ -1151,7 +1151,8 @@ function MapTab({ scores }) {
   const sel = NODES.find((n) => n.id === selected);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <Card>
+      <div translate="no" className="notranslate" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <Card>
         <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
           <div>
             <Eyebrow>System dependency map</Eyebrow>
@@ -1166,7 +1167,7 @@ function MapTab({ scores }) {
           </div>
         </div>
         <div style={{ overflowX: "auto", marginTop: 10 }}>
-          <svg viewBox="0 0 1010 470" translate="no" className="notranslate" style={{ width: "100%", minWidth: 760 }}>
+          <svg viewBox="0 0 1010 470" style={{ width: "100%", minWidth: 760 }}>
             {EDGES.map((e, i) => {
               const a = NODES.find((n) => n.id === e.from);
               const b = NODES.find((n) => n.id === e.to);
@@ -1196,23 +1197,24 @@ function MapTab({ scores }) {
             })}
           </svg>
         </div>
-      </Card>
-      {sel && (
-        <Card style={{ borderLeft: `4px solid ${nodeStatus(sel).c}` }}>
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <H2>{sel.label} — integration notes</H2>
-            <button onClick={() => setSelected(null)} style={{ background: "none", border: "none", color: C.slate, cursor: "pointer", fontSize: 16 }}>✕</button>
-          </div>
-          <div style={{ fontFamily: FONT_B, fontSize: 13.5, color: C.ink, marginTop: 8, lineHeight: 1.6, maxWidth: 780 }}>
-            {sel.domain === "pos" && "POS is the sunrise-critical node: lanes must scan and parse 2D symbols before Ambition 2027. Sequence hardware refresh ahead of software AI-parsing, and validate with graded test symbols from the packaging workstream."}
-            {sel.domain === "erp" && "ERP is the anchor dependency — every downstream system inherits its item master quality. GTIN-14, batch and expiry fields must be governed here before encoding data into 2D symbols, otherwise the migration propagates bad data at scale."}
-            {sel.domain === "wms" && "Warehouse capture turns 2D symbols into traceability events. SSCC coverage and EPCIS-style event sharing determine how much recall precision and partner visibility the migration actually unlocks."}
-            {sel.domain === "pkg" && "Artwork lead times are the most common critical-path bottleneck. Symbol size, placement and print grading must be locked before cylinder or plate changes are booked — rework here is measured in months, not days."}
-            {sel.domain === "pim" && "Product information systems decide what a scan resolves to. Digital Link routing, consumer content quality and GDSN sync govern the consumer-facing and retailer-facing value of every 2D code you print."}
-            {sel.domain === "org" && "Supplier readiness gates your inbound data quality. At-risk partners on this map should be prioritised for outreach through the Ecosystem workspace before their timelines become your timelines."}
-          </div>
         </Card>
-      )}
+        {sel && (
+          <Card style={{ borderLeft: `4px solid ${nodeStatus(sel).c}` }}>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <H2>{sel.label} — integration notes</H2>
+              <button onClick={() => setSelected(null)} style={{ background: "none", border: "none", color: C.slate, cursor: "pointer", fontSize: 16 }}>✕</button>
+            </div>
+            <div style={{ fontFamily: FONT_B, fontSize: 13.5, color: C.ink, marginTop: 8, lineHeight: 1.6, maxWidth: 780 }}>
+              {sel.domain === "pos" && "POS is the sunrise-critical node: lanes must scan and parse 2D symbols before Ambition 2027. Sequence hardware refresh ahead of software AI-parsing, and validate with graded test symbols from the packaging workstream."}
+              {sel.domain === "erp" && "ERP is the anchor dependency — every downstream system inherits its item master quality. GTIN-14, batch and expiry fields must be governed here before encoding data into 2D symbols, otherwise the migration propagates bad data at scale."}
+              {sel.domain === "wms" && "Warehouse capture turns 2D symbols into traceability events. SSCC coverage and EPCIS-style event sharing determine how much recall precision and partner visibility the migration actually unlocks."}
+              {sel.domain === "pkg" && "Artwork lead times are the most common critical-path bottleneck. Symbol size, placement and print grading must be locked before cylinder or plate changes are booked — rework here is measured in months, not days."}
+              {sel.domain === "pim" && "Product information systems decide what a scan resolves to. Digital Link routing, consumer content quality and GDSN sync govern the consumer-facing and retailer-facing value of every 2D code you print."}
+              {sel.domain === "org" && "Supplier readiness gates your inbound data quality. At-risk partners on this map should be prioritised for outreach through the Ecosystem workspace before their timelines become your timelines."}
+            </div>
+          </Card>
+        )}
+      </div>
       <Card>
         <Eyebrow>Sequencing guidance</Eyebrow>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12, marginTop: 12 }}>
