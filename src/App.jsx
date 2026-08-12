@@ -1166,7 +1166,7 @@ function MapTab({ scores }) {
           </div>
         </div>
         <div style={{ overflowX: "auto", marginTop: 10 }}>
-          <svg viewBox="0 0 1010 470" style={{ width: "100%", minWidth: 760 }}>
+          <svg viewBox="0 0 1010 470" translate="no" className="notranslate" style={{ width: "100%", minWidth: 760 }}>
             {EDGES.map((e, i) => {
               const a = NODES.find((n) => n.id === e.from);
               const b = NODES.find((n) => n.id === e.to);
