@@ -2061,10 +2061,13 @@ function AdvisorTab({ scores }) {
       partnerAvg: Math.round(SUPPLIERS.reduce((s, p) => s + p.readiness, 0) / SUPPLIERS.length),
       atRiskPartners: SUPPLIERS.filter((p) => p.risk === "high").map((p) => p.name),
     };
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 20000);
     try {
       const res = await fetch("/api/gemini", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
@@ -2078,13 +2081,19 @@ function AdvisorTab({ scores }) {
           generationConfig: { maxOutputTokens: 1024 },
         }),
       });
+      if (!res.ok) throw new Error("Advisor request failed");
       const data = await res.json();
-      const text = (data.candidates?.[0]?.content?.parts || []).map((b) => b.text || "").join("\n").trim() || "No response received — please try again.";
+      const parts = data?.candidates?.[0]?.content?.parts;
+      if (!Array.isArray(parts)) throw new Error("Unexpected advisor response");
+      const text = parts.map((b) => (typeof b?.text === "string" ? b.text : "")).join("\n").trim();
+      if (!text) throw new Error("Empty advisor response");
       setMsgs((m) => [...m, { role: "assistant", text }]);
     } catch (e) {
       setMsgs((m) => [...m, { role: "assistant", text: "Advisor unavailable right now — check connectivity and try again." }]);
+    } finally {
+      window.clearTimeout(timeoutId);
+      setBusy(false);
     }
-    setBusy(false);
   };
 
   return (
